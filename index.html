@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WE WORK</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f2f2f2;padding-bottom:80px}
+.top{background:#6a00ff;color:#fff;padding:15px;text-align:center}
+.top h1{font-size:28px;letter-spacing:2px}
+.balance{background:#fff;margin:12px;border-radius:15px;padding:15px;text-align:center}
+.balance b{font-size:32px;color:#6a00ff}
+.card{background:#fff;margin:12px;border-radius:15px;padding:15px}
+.btn{background:#6a00ff;color:#fff;border:0;padding:12px;width:100%;border-radius:10px;font-size:16px;font-weight:bold;margin-top:10px}
+.btn2{background:#00c853}
+.btn:disabled{background:#ccc}
+.task{display:flex;justify-content:space-between;background:#f9f9f9;padding:12px;border-radius:10px;margin-top:10px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex}
+.bottom button{flex:1;padding:12px;border:0;background:#fff;font-size:14px;font-weight:bold}
+.bottom button.active{color:#6a00ff;border-top:3px solid #6a00ff}
+.page{display:none}
+.page.active{display:block}
+input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="top">
+<h1>WE WORK</h1>
+<p>Kaam Karo • Coin Kamao • Paisa Lo</p>
+</div>
+
+<div id="home" class="page active">
+<div class="balance">
+<h2>Tumhara Balance</h2>
+<b id="coins">0</b> Coins
+<p id="streakText">Daily Streak: 0 Din</p>
+</div>
+
+<div class="card">
+<h3>🔥 Daily Streak</h3>
+<p>Roz site kholo, Coin pao. 200 Coin pe Redeem hoga.</p>
+<button class="btn" onclick="claimDaily()">Aaj Ka Coin Lo</button>
+<p id="dailyMsg" style="color:green"></p>
+</div>
+
+<div class="card">
+<h3>💰 Redeem - 200 Coins</h3>
+<p>200 Coins hone pe Redeem hoga. UPI ID ya Mobile Number dalna hoga.</p>
+<button class="btn btn2" id="redeemBtn" onclick="redeem()">REDEEM KARO</button>
+</div>
+
+<div class="card">
+<h3>📋 Aaj Ke Task</h3>
+<div class="task"><span>Video Dekho - 10 Coin</span><button onclick="doTask(10)">Karo</button></div>
+<div class="task"><span>App Download - 20 Coin</span><button onclick="doTask(20)">Karo</button></div>
+<div class="task"><span>Link Share Karo - 15 Coin</span><button onclick="doTask(15)">Karo</button></div>
+</div>
+</div>
+
+<div id="scanner" class="page">
+<div class="card">
+<h3>📷 Scanner - 2nd Option</h3>
+<p>Kisi ko bhi UPI payment karo.</p>
+<input id="upiInput" placeholder="UPI ID ya Mobile Number dalo">
+<button class="btn" onclick="payNow()">Pay Karo</button>
+</div>
+</div>
+
+<div id="profile" class="page">
+<div class="card">
+<h3>👤 Profile</h3>
+<p>Total Coins: <b id="coins2">0</b></p>
+<button class="btn" onclick="adminLogin()">Admin Login</button>
+<div id="adminBox" style="display:none">
+<input id="adminPass" placeholder="Admin Password">
+<button class="btn" onclick="checkAdmin()">Login</button>
+<p id="adminMsg"></p>
+</div>
+</div>
+</div>
+
+<div class="bottom">
+<button class="active" onclick="showPage('home',this)">🏠 Home</button>
+<button onclick="showPage('scanner',this)">📷 Scanner</button>
+<button onclick="showPage('profile',this)">👤 Profile</button>
+</div>
+
+<script>
+let coins = parseInt(localStorage.getItem('we_coins')||'0');
+let streak = parseInt(localStorage.getItem('we_streak')||'0');
+function update(){
+document.getElementById('coins').innerText=coins;
+document.getElementById('coins2').innerText=coins;
+document.getElementById('streakText').innerText='Daily Streak: '+streak+' Din';
+document.getElementById('redeemBtn').disabled = coins < 200;
+if(coins<200) document.getElementById('redeemBtn').innerText='REDEEM - 200 Coins Chahiye ('+coins+'/200)';
+else document.getElementById('redeemBtn').innerText='REDEEM KARO - 200 Coins Ready';
+}
+function claimDaily(){
+let last = localStorage.getItem('we_last');
+let today = new Date().toDateString();
+if(last===today){document.getElementById('dailyMsg').innerText='Aaj ka Coin le liya hai, kal aana!';return;}
+streak++; coins+=10;
+localStorage.setItem('we_last',today);
+localStorage.setItem('we_streak',streak);
+localStorage.setItem('we_coins',coins);
+update();
+document.getElementById('dailyMsg').innerText='Mubarak! +10 Coin mil gaya. Streak: '+streak;
+}
+function doTask(c){coins+=c;localStorage.setItem('we_coins',coins);update();alert('+'+c+' Coin mil gaya!');}
+function redeem(){
+if(coins<200){alert('200 Coins chahiye! Abhi '+coins+' hai');return;}
+let upi = prompt('Redeem ke liye UPI ID ya Mobile Number dalo:');
+if(!upi){return;}
+alert('Request mil gayi! 200 Coins ka payment '+upi+' pe bhej diya jayega.');
+coins-=200;localStorage.setItem('we_coins',coins);update();
+}
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+function payNow(){
+let v=document.getElementById('upiInput').value;
+if(!v){alert('Pehle UPI ID ya Mobile Number dalo');return;}
+alert(v+' ko payment ke liye UPI app khul raha hai...');
+window.location.href='upi://pay?pa='+v+'&pn=WEWORK&cu=INR';
+}
+function adminLogin(){document.getElementById('adminBox').style.display='block';}
+function checkAdmin(){
+let p=document.getElementById('adminPass').value;
+if(p==='admin123'){document.getElementById('adminMsg').innerText='Admin Login Ho Gaya!';}
+else{document.getElementById('adminMsg').innerText='Galat Password!';}
+}
+update();
+</script>
+</body>
+</html>
