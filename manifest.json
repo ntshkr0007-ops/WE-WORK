@@ -1,0 +1,16 @@
+{
+  "name": "WE WORK",
+  "short_name": "WE WORK",
+  "description": "Sabka Sapna Ghar Ho Apna",
+  "start_url": "/WE-WORK/",
+  "display": "standalone",
+  "background_color": "#ff8c1a",
+  "theme_color": "#ff8c1a",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1946/1946429.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
