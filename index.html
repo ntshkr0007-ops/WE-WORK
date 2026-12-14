@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WE WORK</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f0f2f5;padding:16px;padding-bottom:130px;font-size:18px}
+#splash{position:fixed;top:0;left:0;right:0;bottom:0;background:#ff8c1a;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;color:#fff;text-align:center}
+#splash h1{font-size:55px}
+.header{background:#ff8c1a;padding:24px;border-radius:20px;display:flex;justify-content:space-between;align-items:center;color:#fff}
+.header h1{font-size:30px}
+.card{border-radius:20px;padding:22px;margin-top:18px}
+.blue{background:#d6e8ff}
+.green{background:#d4f5c8}
+.orange{background:#ffe2b8}
+.dark{background:#2b2b2b;color:#fff}
+.inner{background:#fff;border-radius:14px;padding:16px;line-height:2.1;font-size:17px}
+.private{font-size:13px;background:#fff;color:#000;padding:5px 10px;border-radius:20px;float:right}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:16px;border-top:1px solid #ddd;text-align:center;font-size:17px}
+.bottom div{cursor:pointer}
+.btn{background:#1a3d9e;color:#fff;text-align:center;padding:16px;border-radius:14px;margin-top:12px;font-weight:bold;cursor:pointer}
+.btn2{background:#009688;color:#fff;text-align:center;padding:16px;border-radius:14px;margin-top:12px;font-weight:bold;cursor:pointer}
+.otpBtn{background:#ff9800;color:#fff;text-align:center;padding:16px;border-radius:14px;margin-top:12px;font-weight:bold;cursor:pointer}
+input{width:100%;padding:16px;margin-top:12px;border-radius:12px;border:1px solid #ccc;font-size:17px}
+#adminPanel,#userPanel{display:none;background:#fff;border-radius:20px;padding:20px;margin-top:18px}
+.shareBtn{background:#25D366;color:#fff;padding:16px;border-radius:14px;text-align:center;margin-top:12px;font-weight:bold;cursor:pointer}
+#popup{display:none;position:fixed;top:20%;left:8%;right:8%;background:#fff;padding:24px;border-radius:20px;box-shadow:0 0 20px rgba(0,0,0,0.3);z-index:99;text-align:center}
+.coin{background:#fff3cd;padding:12px;border-radius:12px;text-align:center;font-weight:bold;margin-top:12px}
+.req,.hist{background:#f8f8f8;padding:14px;border-radius:12px;margin-top:12px;line-height:1.9}
+.closeX{position:absolute;top:6px;right:10px;font-size:13px;cursor:pointer;font-weight:bold;background:#f0f0f0;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%}
+</style>
+</head>
+<body>
+
+<div id="splash">
+<h1>WE WORK</h1>
+<p>Sabka Sapna Ghar Ho Apna</p>
+<p style="margin-top:15px;font-size:15px">Loading...</p>
+</div>
+
+<div class="header">
+<div><h1>WE WORK</h1><p>Sabka Sapna Ghar Ho Apna</p></div>
+<div style="background:#fff;color:#000;padding:8px 14px;border-radius:20px">🪙 <span id="topCoin">5</span></div>
+</div>
+
+<div class="card blue">
+<h2>1. Client Login <span class="private">🔒 private</span></h2>
+<div class="inner">👤 Name<br>📱 Mobile par OTP<br>📍 Home Address</div>
+<input id="cName" placeholder="Naam">
+<input id="cMob" placeholder="Mobile">
+<div class="otpBtn" onclick="sendOTP('Client','cMob')">OTP Bhejo</div>
+<input id="cOtp" placeholder="OTP daalo">
+<input id="cAdd" placeholder="Home Address">
+<div class="btn2" onclick="verifyOTP('Client','cOtp','cMob','cName')">Save - ID Banao</div>
+</div>
+
+<div class="card green">
+<h2>2. Worker Login <span class="private">🔒 private</span></h2>
+<div class="inner">👤 Name<br>📱 Mobile par OTP<br>🛠️ Experience<br>👷 Thekedar Name</div>
+<input id="wName" placeholder="Worker Naam">
+<input id="wMob" placeholder="Mobile">
+<div class="otpBtn" onclick="sendOTP('Worker','wMob')">OTP Bhejo</div>
+<input id="wOtp" placeholder="OTP daalo">
+<input id="wExp" placeholder="Experience">
+<input id="wThek" placeholder="Thekedar Name">
+<div class="btn2" onclick="verifyOTP('Worker','wOtp','wMob','wName')">Save - ID Banao</div>
+</div>
+
+<div class="card orange">
+<h2>3. Thekedar Login <span class="private">🔒 private</span></h2>
+<div class="inner">👤 Name<br>📱 Mobile par OTP<br>👥 Total Worker</div>
+<input id="tName" placeholder="Thekedar Naam">
+<input id="tMob" placeholder="Mobile">
+<div class="otpBtn" onclick="sendOTP('Thekedar','tMob')">OTP Bhejo</div>
+<input id="tOtp" placeholder="OTP daalo">
+<input id="tTotal" placeholder="Total Worker">
+<div class="btn2" onclick="verifyOTP('Thekedar','tOtp','tMob','tName')">Save - ID Banao</div>
+</div>
+
+<div class="card dark">
+<h2>4. Admin Login <span class="private">Max 5</span></h2>
+<p style="margin-top:8px">OTP Nahi, Sirf ID + Password</p>
+<input id="aId" placeholder="User ID">
+<input id="aPass" type="password" placeholder="Password">
+<div class="btn" onclick="adminLogin()">Admin Login Karo</div>
+</div>
+
+<div id="userPanel">
+<h2>ID Ban Gayi!</h2>
+<p id="userMsg" style="line-height:2;margin-top:10px"></p>
+<div class="coin">Mere Coin: <span id="myCoin">5</span> | Daily 5 | 200 = 10 Rs | Refer = 10</div>
+<div class="hist"><b>Meri History</b><br><span id="myHist">Abhi koi kaam nahi</span></div>
+<div class="shareBtn" onclick="shareApp()">Share - Refer & Earn</div>
+</div>
+
+<div id="adminPanel">
+<h2>Admin Panel</h2>
+<input id="searchBox" placeholder="Search - ID / Name" onkeyup="doSearch()">
+<p id="searchResult" style="margin-top:10px;line-height:2"></p>
+<h3 style="margin-top:14px">Request - Sirf Admin ko</h3>
+<div class="req"><b>Client - Ramesh</b><br>Mujhe Mistri chahiye - Dehradun<br><button onclick="alert('Accept')">Accept</button> <button onclick="alert('Reject')">Reject</button></div>
+<div class="req"><b>Thekedar - Suresh</b><br>Mujhe 5 Labour chahiye<br><button onclick="alert('Accept')">Accept</button> <button onclick="alert('Reject')">Reject</button></div>
+<h3 style="margin-top:14px">Earning - 4 Option</h3>
+<p style="line-height:2">1. Total: Rs 0<br>2. Client se: Rs 0<br>3. Thekedar se: Rs 0<br>4. Refer / Coin se: Rs 0</p>
+<div class="btn2" onclick="showWorker()">Worker Details Dekho</div>
+<div class="btn" onclick="showClient()">Client Details Dekho</div>
+<p id="detailBox" style="margin-top:12px;line-height:2;background:#eef2ff;padding:14px;border-radius:12px"></p>
+</div>
+
+<div style="background:#fff;border-radius:20px;padding:20px;margin-top:18px">
+<h3>Construction Work List</h3>
+<p style="margin-top:10px;line-height:2">Mistri | Labour | Painting | Plumbing | Electrician | Tiles | POP | Carpenter | Welding</p>
+<h3 style="margin-top:12px">Message Box</h3>
+<p>Photo + Location ke saath</p>
+<h3 style="margin-top:12px">Me History</h3>
+<div class="hist">Ramesh - Painting - Dehradun - 10 Dec se 12 Dec tak - 2 Din</div>
+</div>
+
+<div class="bottom">
+<div onclick="openMessage()">Message</div>
+<div onclick="openScanner()">Scanner</div>
+<div onclick="openTask()">Daily Task</div>
+<div onclick="openMe()">Me</div>
+</div>
+
+<div id="popup" style="position:relative">
+<span class="closeX" onclick="closePopup()">X</span>
+<h3 id="popupTitle"></h3>
+<p id="popupText" style="margin-top:12px;line-height:2"></p>
+</div>
+
+<script>
+var coins = 5;
+var adminCount = 0;
+function closePopup(){document.getElementById('popup').style.display='none';}
+setTimeout(function(){document.getElementById('splash').style.display='none';},2000);
+function makeOtp(mob){
+  var m = mob.replace(/\D/g,'');
+  var last4 = m.slice(-4);
+  var rev = last4.split('').reverse().join('');
+  var n = parseInt(rev) + 1111;
+  var o = n % 10000;
+  var s = String(o);
+  while(s.length<4){s='0'+s;}
+  return s;
+}
+function sendOTP(t,mobId){
+  var mob=document.getElementById(mobId).value;
+  if(!mob || mob.length<10){alert('Pehle sahi Mobile daalo');return;}
+  var otp=makeOtp(mob);
+  alert(t+' ka OTP: '+otp);
+}
+function verifyOTP(type,otpId,mobId,nameId){
+  var entered=document.getElementById(otpId).value;
+  var mob=document.getElementById(mobId).value;
+  var name=document.getElementById(nameId).value;
+  if(!name){name='User';}
+  var realOtp=makeOtp(mob);
+  if(entered==realOtp){
+    var id='WE-'+type.charAt(0)+'-'+mob.slice(-4)+'-'+Math.floor(100+Math.random()*900);
+    document.getElementById('userPanel').style.display='block';
+    document.getElementById('userMsg').innerHTML='Naam: <b>'+name+'</b><br>Type: <b>'+type+'</b><br>Mobile: <b>'+mob+'</b><br>OTP Verify<br>ID: <b>'+id+'</b>';
+    document.getElementById('userPanel').scrollIntoView();
+  }else{
+    alert('Galat OTP! OTP Bhejo dabake jo aaya wahi daalo');
+  }
+}
+function adminLogin(){
+  var i=document.getElementById('aId').value;
+  var p=document.getElementById('aPass').value;
+  if(i=='ntshkr007' && p=='Pass@2003'){
+    if(adminCount>=5){alert('Max 5 Admin ho gaye!');return;}
+    adminCount++;
+    document.getElementById('adminPanel').style.display='block';
+    alert('Welcome Boss! Admin '+adminCount+' Login Ho Gaya');
+  }else{
+    alert('Galat ID ya Password!');
+  }
+}
+function shareApp(){
+  coins=coins+10;
+  document.getElementById('myCoin').innerText=coins;
+  document.getElementById('topCoin').innerText=coins;
+  var l='https://ntshkr0007-ops.github.io/WE-WORK/';
+  if(navigator.share){navigator.share({title:'WE WORK',text:'WE WORK',url:l});}
+  else{navigator.clipboard.writeText(l);alert('Link Copy!');}
+}
+function showPop(t,x){
+  document.getElementById('popupTitle').innerText=t;
+  document.getElementById('popupText').innerText=x;
+  document.getElementById('popup').style.display='block';
+}
+function openMessage(){showPop('Message','Client / Thekedar ka Message sirf Admin ke pass jayega');}
+function openScanner(){showPop('Scanner','Camera khul raha hai... QR ke samne rakho');}
+function openTask(){showPop('Daily Task','Har Din 5 Coin\n200 Coin = 10 Rs\nTere Coin: '+coins);}
+function openMe(){showPop('Me Section','WeWork ID - Sabse Upar\nSetting\nRefer and Earn - 1 Refer = 10 Coin\nHistory');}
+function doSearch(){
+  var v=document.getElementById('searchBox').value.toLowerCase();
+  if(!v){document.getElementById('searchResult').innerText='';return;}
+  if(v.indexOf('ramesh')>-1){document.getElementById('searchResult').innerHTML='Mila: Ramesh - Client - WE-C-001';}
+  else{document.getElementById('searchResult').innerHTML='Search kar raha hu...';}
+}
+function showWorker(){document.getElementById('detailBox').innerHTML='Worker - Ramesh<br>ID: WE-W-001<br>Category: Painting<br>Kaam: Dehradun';}
+function showClient(){document.getElementById('detailBox').innerHTML='Client - Ramesh<br>ID: WE-C-001<br>History: Painting karaya tha - Dehradun';}
+</script>
+</body>
+</html>
