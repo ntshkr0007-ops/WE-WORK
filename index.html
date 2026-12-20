@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WE WORK</title>
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff8c1a">
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #fff5eb;
+  padding-bottom: 120px;
+  font-size: 18px;
+}
+.top {
+  background: #ff8c1a;
+  color: white;
+  padding: 18px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.top img {
+  width: 55px;
+  height: 55px;
+  border-radius: 14px;
+  background: white;
+}
+.page {
+  display: none;
+  padding: 18px;
+}
+.page.active {
+  display: block;
+}
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 12px #ddd;
+}
+.card h3 {
+  font-size: 22px;
+  margin-top: 0;
+}
+.card p {
+  font-size: 18px;
+}
+.btn {
+  background: #ff8c1a;
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 25px;
+  font-weight: bold;
+  width: 100%;
+  font-size: 19px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+.btn-green { background: green; }
+.btn-dark { background: #333; }
+input, select {
+  width: 94%;
+  padding: 16px;
+  border: 2px solid #ddd;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+.msg {
+  background: #ffe0b2;
+  padding: 12px 14px;
+  border-radius: 12px;
+  margin: 6px 0;
+  font-size: 17px;
+}
+.bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0 18px;
+  border-top: 3px solid #ff8c1a;
+  z-index: 999;
+}
+.bottom div {
+  text-align: center;
+  cursor: pointer;
+  flex: 1;
+  padding: 8px;
+  border-radius: 12px;
+}
+.bottom .icon { font-size: 36px; }
+.bottom .txt { font-size: 15px; font-weight: bold; color: #ff8c1a; }
+.bottom .active-tab { background: #fff0dd; }
+.otp-row { display: flex; gap: 10px; }
+.otp-row input { flex: 1; }
+.otp-row button {
+  width: 140px;
+  background: #333;
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-weight: bold;
+  font-size: 17px;
+}
+.role { display: flex; gap: 10px; flex-wrap: wrap; }
+.role button {
+  flex: 1;
+  background: #eee;
+  border: none;
+  padding: 14px 6px;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+.role button.sel { background: #ff8c1a; color: white; }
+.roleBox { display: none; }
+.roleBox.show { display: block; }
+</style>
+</head>
+<body>
+
+<div class="top"><img src="logo.png"> WE WORK</div>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="card" style="text-align:center;background:#ff8c1a;color:white">
+    <h3 style="margin:0;font-size:24px">Sabka Sapna Ghar Ho Apna!</h3>
+    <p style="margin:8px 0;font-size:20px">🪙 <span id="coinsHome">5</span> Coins</p>
+  </div>
+
+  <div class="card">
+    <h3>Login</h3>
+    <div class="role">
+      <button id="r-client" class="sel" onclick="setRole('client')">Client</button>
+      <button id="r-worker" onclick="setRole('worker')">Worker</button>
+      <button id="r-thekedar" onclick="setRole('thekedar')">Thekedar</button>
+      <button id="r-admin" onclick="setRole('admin')">Admin</button>
+    </div>
+    <br>
+
+    <div id="box-client" class="roleBox show">
+      <input id="cName" placeholder="Naam">
+      <input id="cMobile" placeholder="Mobile Number" type="tel">
+      <div class="otp-row"><input id="cOtp" placeholder="OTP"><button onclick="sendOTP('cMobile')">OTP Bhejo</button></div>
+      <input id="cAddress" placeholder="Home Address">
+      <button class="btn" onclick="makeID('client')">Save - ID Banao</button>
+    </div>
+
+    <div id="box-worker" class="roleBox">
+      <input id="wName" placeholder="Naam">
+      <input id="wMobile" placeholder="Mobile Number" type="tel">
+      <div class="otp-row"><input id="wOtp" placeholder="OTP"><button onclick="sendOTP('wMobile')">OTP Bhejo</button></div>
+      <select id="wKaam"><option>Kaam Chuno</option><option>Mistri</option><option>Majdoor</option><option>Electrician</option><option>Plumber</option><option>Painter</option></select>
+      <input id="wAddress" placeholder="Home Address">
+      <button class="btn" onclick="makeID('worker')">Save - ID Banao</button>
+    </div>
+
+    <div id="box-thekedar" class="roleBox">
+      <input id="tName" placeholder="Naam">
+      <input id="tMobile" placeholder="Mobile Number" type="tel">
+      <div class="otp-row"><input id="tOtp" placeholder="OTP"><button onclick="sendOTP('tMobile')">OTP Bhejo</button></div>
+      <input id="tTeam" placeholder="Kitne Worker Hai">
+      <input id="tAddress" placeholder="Home Address">
+      <button class="btn" onclick="makeID('thekedar')">Save - ID Banao</button>
+    </div>
+
+    <div id="box-admin" class="roleBox">
+      <input id="aName" placeholder="Naam">
+      <input id="aMobile" placeholder="Mobile Number" type="tel">
+      <div class="otp-row"><input id="aOtp" placeholder="OTP"><button onclick="sendOTP('aMobile')">OTP Bhejo</button></div>
+      <input id="aPass" placeholder="Admin Password" type="password">
+      <button class="btn" onclick="makeID('admin')">Save - ID Banao</button>
+    </div>
+
+    <p id="idResult" style="color:green;font-weight:bold;font-size:19px"></p>
+  </div>
+
+  <div class="card">
+    <h3>💬 Message</h3>
+    <div id="chatBox"><div class="msg">Namaste! WE WORK me Welcome 🙏</div></div>
+    <input id="msgInput" placeholder="Message likho...">
+    <button class="btn" onclick="sendMsg()">Send ➤</button>
+  </div>
+</div>
+
+<!-- SCANNER -->
+<div id="scan" class="page">
+  <div class="card">
+    <h3>📷 Scanner</h3>
+    <div id="reader" style="width:100%"></div>
+    <button class="btn" onclick="startScan()">📷 Camera On Karo</button>
+    <button class="btn btn-dark" onclick="stopScan()">Camera Band Karo</button>
+    <p id="scanResult" style="font-weight:bold;color:green"></p>
+  </div>
+</div>
+
+<!-- TASK -->
+<div id="task" class="page">
+  <div class="card" style="text-align:center;background:#fff0cc">
+    <h3>🪙 Coins: <span id="coins">5</span></h3>
+    <h3>💰 ₹<span id="balance">0</span></h3>
+    <p id="upiShow"></p>
+  </div>
+  <div class="card"><p>App Download Karo - <b>50 Coins</b></p><button class="btn" onclick="earnCoin(50,this)">Pura Karo</button></div>
+  <div class="card"><p>5 Logo ko Share Karo - <b>50 Coins</b></p><button class="btn" onclick="earnCoin(50,this)">Pura Karo</button></div>
+  <div class="card"><p>1 Ghar ki Photo Bhejo - <b>100 Coins</b></p><button class="btn" onclick="earnCoin(100,this)">Pura Karo</button></div>
+  <div class="card"><p>Video Dekho - <b>20 Coins</b></p><button class="btn" onclick="earnCoin(20,this)">Pura Karo</button></div>
+  <div class="card">
+    <h3>💸 Paisa Nikalo</h3>
+    <input id="upiInput" placeholder="UPI ID">
+    <button class="btn btn-green" onclick="withdraw()">₹5 Withdraw Karo</button>
+    <p id="withdrawMsg" style="color:green;font-weight:bold"></p>
+  </div>
+</div>
+
+<!-- ME -->
+<div id="me" class="page">
+  <div class="card" style="text-align:center">
+    <img src="logo.png" style="width:100px;height:100px;border-radius:25px">
+    <h3 id="myName">Satish</h3>
+    <p id="myRole">WE WORK - Owner</p>
+    <p>📍 Kosi Kalan, UP</p>
+  </div>
+  <div class="card">
+    <h3>💰 ₹<span id="balance2">0</span> | 🪙 <span id="coins2">5</span> Coins</h3>
+    <button class="btn" onclick="shareApp()">📤 Share Karo</button>
+  </div>
+  <div class="card">
+    <h3>📜 History</h3>
+    <p>✅ Ramesh - Photo - 100 Coins</p>
+    <p>✅ Suresh - Share - 50 Coins</p>
+    <p>✅ Pooja - Task - 50 Coins</p>
+    <p id="myHistory"></p>
+  </div>
+  <div class="card">
+    <h3>👥 Clients</h3>
+    <div id="clientList"><p>Ramesh - Ghar chahiye</p><p>Suresh - Plot chahiye</p><p>Pooja - Room chahiye</p></div>
+    <input id="clientName" placeholder="Client ka naam likho...">
+    <button class="btn" onclick="addClient()">+ Client Add Karo</button>
+  </div>
+  <div class="card">
+    <h3>🆘 Help</h3>
+    <input id="helpMsg" placeholder="Problem likho...">
+    <button class="btn btn-green" onclick="sendHelp()">Message Bhejo</button>
+    <p id="helpDone" style="color:green;font-weight:bold"></p>
+  </div>
+</div>
+
+<div class="bottom">
+  <div id="tab-home" class="active-tab" onclick="openTab('home')"><div class="icon">🏠</div><div class="txt">Home</div></div>
+  <div id="tab-scan" onclick="openTab('scan')"><div class="icon">💬</div><div class="txt">Scanner</div></div>
+  <div id="tab-task" onclick="openTab('task')"><div class="icon">📋</div><div class="txt">Task</div></div>
+  <div id="tab-me" onclick="openTab('me')"><div class="icon">👤</div><div class="txt">Me</div></div>
+</div>
+
+<script>
+let coins = 5;
+let rupees = 0;
+let scanner = null;
+let myOtp = "";
+let curRole = "client";
+
+function setRole(r) {
+  curRole = r;
+  document.querySelectorAll('.role button').forEach(b => b.classList.remove('sel'));
+  document.getElementById('r-' + r).classList.add('sel');
+  document.querySelectorAll('.roleBox').forEach(b => b.classList.remove('show'));
+  document.getElementById('box-' + r).classList.add('show');
+}
+
+function openTab(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.bottom div').forEach(d => d.classList.remove('active-tab'));
+  document.getElementById('tab-' + id).classList.add('active-tab');
+  if (id !== 'scan' && scanner) { stopScan(); }
+}
+
+function sendOTP(mobId) {
+  let m = document.getElementById(mobId).value;
+  if (!m) return alert("Pehle Mobile Number likho!");
+  myOtp = Math.floor(1000 + Math.random() * 9000).toString();
+  alert("OTP: " + myOtp);
+}
+
+function makeID(role) {
+  let pre = { client: 'c', worker: 'w', thekedar: 't', admin: 'a' }[role];
+  let n = document.getElementById(pre + 'Name').value;
+  let m = document.getElementById(pre + 'Mobile').value;
+  let o = document.getElementById(pre + 'Otp').value;
+  if (!n || !m || !o) return alert("Saare Box bharo!");
+  if (o !== myOtp) return alert("Galat OTP!");
+  let id = "WW" + Math.floor(1000 + Math.random() * 9000);
+  document.getElementById('idResult').innerText = "ID Ban Gayi: " + id + " - " + n + " (" + role + ")";
+  document.getElementById('myName').innerText = n;
+  document.getElementById('myRole').innerText = "WE WORK - " + role;
+  document.getElementById('clientList').innerHTML += "<p>" + n + " - " + role + "</p>";
+  alert("ID Ban Gayi: " + id + " - " + role);
+}
+
+function sendMsg() {
+  let v = document.getElementById('msgInput').value;
+  if (!v) return alert("Message likho!");
+  document.getElementById('chatBox').innerHTML += '<div class="msg">Tum: ' + v + '</div><div class="msg">WE WORK: Message mil gaya! 🙏</div>';
+  document.getElementById('msgInput').value = '';
+}
+
+function earnCoin(c, btn) {
+  coins += c;
+  document.getElementById('coins').innerText = coins;
+  document.getElementById('coins2').innerText = coins;
+  document.getElementById('coinsHome').innerText = coins;
+  btn.innerText = 'Ho Gaya ✅ ' + c + ' Coins';
+  btn.style.background = 'green';
+  if (coins >= 200) { alert('200 Coins ho gaye! Ab ₹5 nikal sakte ho!'); }
+}
+
+function withdraw() {
+  let upi = document.getElementById('upiInput').value;
+  if (coins < 200) return alert("Pehle 200 Coins karo! Abhi " + coins + " hai.");
+  if (!upi || !upi.includes('@')) return alert("Sahi UPI ID likho!");
+  coins = coins - 200;
+  rupees = rupees + 5;
+  document.getElementById('coins').innerText = coins;
+  document.getElementById('coins2').innerText = coins;
+  document.getElementById('coinsHome').innerText = coins;
+  document.getElementById('balance').innerText = rupees;
+  document.getElementById('balance2').innerText = rupees;
+  document.getElementById('upiShow').innerText = "UPI: " + upi;
+  document.getElementById('withdrawMsg').innerText = "₹5 " + upi + " me bhej diya! ✅";
+  alert("₹5 " + upi + " me bhej diya! ✅");
+}
+
+function startScan() {
+  scanner = new Html5Qrcode("reader");
+  scanner.start({ facingMode: "environment" }, { fps: 10, qrbox: 250 },
+    (text) => { document.getElementById('scanResult').innerText = 'Scan: ' + text; alert('Scan Ho Gaya: ' + text); stopScan(); },
+    (err) => {}
+  ).catch(e => alert('Camera Allow karo!'));
+}
+
+function stopScan() {
+  if (scanner) { scanner.stop().then(() => scanner.clear()); scanner = null; }
+}
+
+function shareApp() {
+  let link = "https://ntshkr0007-ops.github.io/WE-WORK/";
+  if (navigator.share) { navigator.share({ title: "WE WORK", text: "WE WORK App", url: link }); }
+  else { prompt("Link Copy karo:", link); }
+}
+
+function addClient() {
+  let n = document.getElementById('clientName').value;
+  if (!n) return alert("Naam likho!");
+  document.getElementById('clientList').innerHTML += "<p>" + n + "</p>";
+  document.getElementById('clientName').value = '';
+  alert(n + " Add ho gaya!");
+}
+
+function sendHelp() {
+  let h = document.getElementById('helpMsg').value;
+  if (!h) return alert("Problem likho!");
+  document.getElementById('helpDone').innerText = "Message chala gaya! 🙏";
+  document.getElementById('helpMsg').value = '';
+  alert("Help Message bhej diya!");
+}
+</script>
+</body>
+</html>
